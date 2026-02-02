@@ -1,0 +1,1401 @@
+:root{
+  --bg: #f6f8fb;
+  --bg-2: linear-gradient(180deg,#ffffff, #f6f8fb);
+  --card: #ffffff;
+  --muted: #6b7280;
+  --text: #0f1724;
+  --accent: #0ea5a4;
+  --accent-2: #0b9489;
+  --danger: #ef4444;
+  --glass: rgba(255,255,255,0.6);
+  --shadow: 0 10px 30px rgba(15,23,36,0.08);
+  --radius: 12px;
+}
+
+*{
+  box-sizing:border-box
+}
+
+html,body,#root{
+  height:100%
+}
+
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;
+  background:var(--bg);
+  background-image:var(--bg-2);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 28px;
+  border-bottom:1px solid rgba(0,0,0,0.04);
+  gap:12px
+}
+
+.brand{
+  font-weight:700;
+  font-size:18px;
+  letter-spacing:0.2px
+}
+
+.top-actions{
+  display:flex;
+  gap:12px;
+  align-items:center
+}
+
+.container{
+  display:flex;
+  gap:24px;
+  padding:28px;
+  max-width:1200px;
+  margin:20px auto
+}
+
+.left-col{
+  width:380px;
+  flex:0 0 380px
+}
+
+.right-col{
+  flex:1;
+  min-height:520px
+}
+
+.card{
+  background:var(--card);
+  padding:18px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  margin-bottom:18px
+}
+
+.card.hint{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:13px;
+  color:var(--muted)
+}
+
+.input-card h3{
+  margin:0 0 12px 0
+}
+
+.label{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:8px;
+  display:block
+}
+
+.input{
+  width:100%;
+  padding:12px 14px;
+  margin-top:8px;
+  border-radius:10px;
+  border:1px solid rgba(0,0,0,0.06);
+  background:transparent;
+  color:var(--text);
+  outline:none
+}
+
+.input:focus{
+  box-shadow:0 4px 18px rgba(14,165,164,0.12);
+  border-color:var(--accent)
+}
+
+.actions{
+  margin-top:14px;
+  display:flex;
+  justify-content:flex-end;
+  gap:8px
+}
+
+.btn{
+  padding:10px 14px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  font-weight:600
+}
+
+.btn.primary{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:#fff;
+  box-shadow:0 8px 20px rgba(11,148,137,0.12)
+}
+
+.btn.ghost{
+  background:transparent;
+  border:1px solid rgba(0,0,0,0.06);
+  color:var(--text)
+}
+
+.btn[disabled]{
+  opacity:0.6;
+  cursor:not-allowed
+}
+
+.hint{
+  margin-top:10px;
+  font-size:13px;
+  color:var(--muted)
+}
+
+.summary-text{
+  line-height:1.7;
+  color:var(--muted)
+}
+
+.keypoints-card ul{
+  padding-left:18px;
+  margin:0
+}
+
+.keypoints-card li{
+  margin-bottom:8px
+}
+
+.quiz-list{
+  padding-left:0
+}
+
+.quiz-item{
+  margin-bottom:16px
+}
+
+.choices{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:8px
+}
+
+.choice{
+  display:block;
+  text-align:left;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid rgba(0,0,0,0.06);
+  background:transparent;
+  cursor:pointer
+}
+
+.choice:hover{
+  transform:translateY(-1px)
+}
+
+.choice.selected{
+  outline:2px solid var(--accent)
+}
+
+.loader{
+  padding:20px;
+  text-align:center;
+  color:var(--muted)
+}
+
+.toast{
+  padding:10px 14px;
+  border-radius:10px
+}
+
+.toast.error{
+  background:#fff1f0;
+  color:var(--danger)
+}
+
+.empty{
+  color:var(--muted);
+  padding:20px
+}
+
+/* Skeleton */
+
+.skeleton{
+  background:linear-gradient(90deg,rgba(255,255,255,0.06) 0%, rgba(0,0,0,0.04) 50%, rgba(255,255,255,0.06) 100%);
+  border-radius:8px;
+  height:14px;
+  animation:shimmer 1.4s infinite;
+  background-size:200% 100%
+}
+
+@keyframes shimmer{
+  0%{
+    background-position:-200% 0
+  }
+
+  100%{
+    background-position:200% 0
+  }
+}
+
+/* small screens */
+
+@media (max-width: 900px){
+  .container{
+    padding:18px;
+    flex-direction:column
+  }
+
+  .left-col{
+    width:100%;
+    flex:0 0 auto
+  }
+}
+
+/* Accessibility focus styles */
+
+.btn:focus,.input:focus{
+  outline:3px solid rgba(14,165,164,0.14);
+  outline-offset:2px
+}
+
+/* Tailwind base -> used when Tailwind is installed and built */
+
+*, ::before, ::after{
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop{
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+/* ! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com */
+
+/*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  /* 1 */
+  border-width: 0;
+  /* 2 */
+  border-style: solid;
+  /* 2 */
+  border-color: #e5e7eb;
+  /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5;
+  /* 1 */
+  -webkit-text-size-adjust: 100%;
+  /* 2 */
+  -moz-tab-size: 4;
+  /* 3 */
+  -o-tab-size: 4;
+     tab-size: 4;
+  /* 3 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  /* 4 */
+  font-feature-settings: normal;
+  /* 5 */
+  font-variation-settings: normal;
+  /* 6 */
+  -webkit-tap-highlight-color: transparent;
+  /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0;
+  /* 1 */
+  line-height: inherit;
+  /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0;
+  /* 1 */
+  color: inherit;
+  /* 2 */
+  border-top-width: 1px;
+  /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+          text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  /* 1 */
+  font-feature-settings: normal;
+  /* 2 */
+  font-variation-settings: normal;
+  /* 3 */
+  font-size: 1em;
+  /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0;
+  /* 1 */
+  border-color: inherit;
+  /* 2 */
+  border-collapse: collapse;
+  /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit;
+  /* 1 */
+  font-feature-settings: inherit;
+  /* 1 */
+  font-variation-settings: inherit;
+  /* 1 */
+  font-size: 100%;
+  /* 1 */
+  font-weight: inherit;
+  /* 1 */
+  line-height: inherit;
+  /* 1 */
+  letter-spacing: inherit;
+  /* 1 */
+  color: inherit;
+  /* 1 */
+  margin: 0;
+  /* 2 */
+  padding: 0;
+  /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button;
+  /* 1 */
+  background-color: transparent;
+  /* 2 */
+  background-image: none;
+  /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield;
+  /* 1 */
+  outline-offset: -2px;
+  /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button;
+  /* 1 */
+  font: inherit;
+  /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::-moz-placeholder, textarea::-moz-placeholder {
+  opacity: 1;
+  /* 1 */
+  color: #9ca3af;
+  /* 2 */
+}
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1;
+  /* 1 */
+  color: #9ca3af;
+  /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+  /* 1 */
+  vertical-align: middle;
+  /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+
+.container{
+  width: 100%;
+}
+
+@media (min-width: 640px){
+  .container{
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px){
+  .container{
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px){
+  .container{
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px){
+  .container{
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px){
+  .container{
+    max-width: 1536px;
+  }
+}
+
+.relative{
+  position: relative;
+}
+
+.mt-1{
+  margin-top: 0.25rem;
+}
+
+.mt-3{
+  margin-top: 0.75rem;
+}
+
+.mt-4{
+  margin-top: 1rem;
+}
+
+.flex{
+  display: flex;
+}
+
+.grid{
+  display: grid;
+}
+
+.flex-shrink-0{
+  flex-shrink: 0;
+}
+
+.items-start{
+  align-items: flex-start;
+}
+
+.items-center{
+  align-items: center;
+}
+
+.justify-between{
+  justify-content: space-between;
+}
+
+.gap-2{
+  gap: 0.5rem;
+}
+
+.gap-3{
+  gap: 0.75rem;
+}
+
+.space-y-2 > :not([hidden]) ~ :not([hidden]){
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.5rem * var(--tw-space-y-reverse));
+}
+
+.space-y-3 > :not([hidden]) ~ :not([hidden]){
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.75rem * var(--tw-space-y-reverse));
+}
+
+.font-mono{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.text-2xl{
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.text-lg{
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.text-sm{
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.text-xs{
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.font-bold{
+  font-weight: 700;
+}
+
+.font-extrabold{
+  font-weight: 800;
+}
+
+.font-semibold{
+  font-weight: 600;
+}
+
+.text-gray-700{
+  --tw-text-opacity: 1;
+  color: rgb(55 65 81 / var(--tw-text-opacity, 1));
+}
+
+.text-gray-800{
+  --tw-text-opacity: 1;
+  color: rgb(31 41 55 / var(--tw-text-opacity, 1));
+}
+
+.transition-opacity{
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/*
+  Smart Video Learning - Core stylesheet
+  - Uses a centered responsive layout (CSS Grid + Flex fallback)
+  - Clean SaaS-oriented typography and spacing
+  - Glassmorphism card styles (light & dark)
+  - Accessible focus states, skeleton loaders, and responsive rules
+*/
+
+/* -----------------------------
+  Theme variables (light + dark)
+  - Keep values accessible (contrast) for both modes
+  - Primary accent: Electric Indigo (#6366f1)
+------------------------------*/
+
+:root{
+  --page-max-width: 1160px;
+  /* centered container */
+  --gap: 24px;
+  --radius: 14px;
+  --accent: #6366f1;
+  /* Electric Indigo */
+  --accent-600: #4f46e5;
+  --muted: #6b7280;
+  --bg: #f7f9fb;
+  /* porcelain */
+  --card: #ffffff;
+  --text: #0f1724;
+  --subtle-border: rgba(15,23,36,0.06);
+  --shadow-soft: 0 10px 30px rgba(15,23,36,0.06);
+  --glass-bg: rgba(255,255,255,0.6);
+}
+
+[data-theme='dark']{
+  --bg: #071026;
+  /* midnight */
+  --card: #081122;
+  --text: #e6eef6;
+  --muted: #9aa7b7;
+  --subtle-border: rgba(255,255,255,0.04);
+  --shadow-soft: 0 10px 30px rgba(2,6,23,0.6);
+  --glass-bg: rgba(8,17,34,0.55);
+}
+
+/* -----------------------------
+  Base reset and typographic scale
+------------------------------*/
+
+*{
+  box-sizing:border-box
+}
+
+html,body,#root{
+  height:100%
+}
+
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Headings */
+
+h1{
+  font-size:1.6rem;
+  line-height:1.1;
+  margin:0;
+  font-weight:800
+}
+
+h2{
+  font-size:1.25rem;
+  line-height:1.15;
+  margin:0;
+  font-weight:700
+}
+
+h3{
+  font-size:1rem;
+  line-height:1.2;
+  margin:0;
+  font-weight:700
+}
+
+p,li,div{
+  font-size:0.97rem;
+  line-height:1.7;
+  color:var(--text)
+}
+
+/* -----------------------------
+  Page layout (centered, balanced)
+  - Use a grid to align the left form column and right content column
+------------------------------*/
+
+.app-root{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px 20px;
+  border-bottom:1px solid var(--subtle-border)
+}
+
+.topbar .brand{
+  font-weight:800;
+  font-size:18px
+}
+
+.main-wrap{
+  display:flex;
+  justify-content:center;
+  padding:28px 16px
+}
+
+.container{
+  width:100%;
+  max-width:var(--page-max-width);
+  display:grid;
+  /* left column uses minmax to avoid huge left spacing; right column flexible */
+  grid-template-columns: minmax(300px,380px) 1fr;
+  gap:var(--gap);
+  align-items:start;
+}
+
+/* ensure left and right padding/balance on very wide screens */
+
+.container-inner{
+  padding:8px
+}
+
+/* Single-column on small screens */
+
+@media (max-width: 900px){
+  .container{
+    grid-template-columns: 1fr;
+    max-width:920px;
+    padding:0 8px
+  }
+}
+
+/* subtle page background vignette for depth */
+
+.page-bg-pattern{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background-image:radial-gradient(ellipse at 10% 10%, rgba(99,102,241,0.04) 0%, transparent 18%), radial-gradient(ellipse at 90% 90%, rgba(15,23,36,0.02) 0%, transparent 25%);
+}
+
+/* -----------------------------
+  Column helpers
+------------------------------*/
+
+.left-col{
+  width:100%;
+}
+
+.right-col{
+  width:100%;
+}
+
+/* -----------------------------
+  Card styles (form, summary, quiz)
+------------------------------*/
+
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:18px;
+  box-shadow:var(--shadow-soft);
+  border:1px solid var(--subtle-border);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 22px 48px rgba(15,23,36,0.08)
+}
+
+.card + .card{
+  margin-top:14px
+}
+
+.input-card h3{
+  margin:0 0 12px 0;
+  font-size:1.05rem
+}
+
+.label{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:8px;
+  display:block
+}
+
+.input{
+  width:100%;
+  padding:12px 14px;
+  margin-top:8px;
+  border-radius:12px;
+  border:1px solid var(--subtle-border);
+  background:transparent;
+  color:var(--text);
+  outline:none;
+  min-height:44px
+}
+
+.input:focus{
+  box-shadow:0 10px 30px rgba(99,102,241,0.10);
+  border-color:var(--accent)
+}
+
+/* consistent spacing for sections */
+
+.section{
+  margin-bottom:18px
+}
+
+/* -----------------------------
+  Typography tweaks for cards
+------------------------------*/
+
+.card h3{
+  font-size:1.08rem;
+  margin:0 0 10px 0
+}
+
+.card h1{
+  font-size:1.6rem;
+  margin:0 0 10px 0
+}
+
+.summary-text{
+  line-height:1.85;
+  color:var(--muted);
+  max-width:75ch
+}
+
+/* -----------------------------
+  Buttons (prominent primary button)
+------------------------------*/
+
+.btn{
+  padding:11px 16px;
+  border-radius:14px;
+  border:none;
+  cursor:pointer;
+  font-weight:800
+}
+
+.btn.primary{
+  background:linear-gradient(90deg,var(--accent),var(--accent-600));
+  color:white;
+  box-shadow:0 12px 32px rgba(99,102,241,0.14);
+  transition:transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+
+.btn.primary:hover{
+  transform:translateY(-3px);
+  box-shadow:0 22px 46px rgba(79,70,229,0.16)
+}
+
+.btn.primary:active{
+  transform:translateY(0);
+  opacity:0.98
+}
+
+.btn.ghost{
+  background:transparent;
+  border:1px solid var(--subtle-border);
+  color:var(--text)
+}
+
+.btn[disabled]{
+  opacity:0.6;
+  cursor:not-allowed
+}
+
+.actions{
+  margin-top:14px;
+  display:flex;
+  justify-content:flex-end;
+  gap:8px
+}
+
+/* -----------------------------
+  KeyPoints & Quiz lists
+------------------------------*/
+
+.keypoints-card ul{
+  padding-left:18px;
+  margin:0
+}
+
+.keypoints-card li{
+  margin-bottom:12px
+}
+
+.quiz-list{
+  padding-left:0
+}
+
+.quiz-item{
+  margin-bottom:16px
+}
+
+.choices{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:8px
+}
+
+.choice{
+  display:block;
+  text-align:left;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid var(--subtle-border);
+  background:transparent;
+  cursor:pointer
+}
+
+.choice:hover{
+  transform:translateY(-2px)
+}
+
+.choice.selected{
+  outline:2px solid var(--accent)
+}
+
+/* -----------------------------
+  Loader & skeleton
+------------------------------*/
+
+.skeleton{
+  background:linear-gradient(90deg,rgba(255,255,255,0.06) 0%, rgba(0,0,0,0.04) 50%, rgba(255,255,255,0.06) 100%);
+  border-radius:10px;
+  height:14px;
+  animation:shimmer 1.4s infinite;
+  background-size:200% 100%
+}
+
+@keyframes shimmer{
+  0%{
+    background-position:-200% 0
+  }
+
+  100%{
+    background-position:200% 0
+  }
+}
+
+/* subtle helper classes */
+
+.muted{
+  color:var(--muted)
+}
+
+.hint{
+  margin-top:10px;
+  font-size:13px;
+  color:var(--muted)
+}
+
+/* -----------------------------
+  Accessibility focus states
+------------------------------*/
+
+.btn:focus,.input:focus{
+  outline:3px solid rgba(99,102,241,0.12);
+  outline-offset:3px
+}
+
+/* -----------------------------
+  Responsive adjustments
+  - tablet and mobile focus: stacked layout and tighter spacing
+------------------------------*/
+
+@media (max-width: 1100px){
+  :root{
+    --page-max-width: 980px
+  }
+}
+
+@media (max-width: 900px){
+  .topbar{
+    padding:14px
+  }
+
+  .main-wrap{
+    padding:18px 12px
+  }
+
+  .card{
+    padding:14px
+  }
+
+  .container{
+    grid-template-columns:1fr;
+    gap:14px
+  }
+
+  .actions{
+    justify-content:stretch
+  }
+}
+
+/* ensure no excessive whitespace on the left (balanced center alignment) */
+
+.main-wrap, .container{
+  justify-items:stretch
+}
+
+/* Utility: ensure primary CTA is full width on small screens */
+
+@media (max-width: 560px){
+  .actions{
+    flex-direction:column;
+    gap:10px
+  }
+
+  .btn.primary{
+    width:100%
+  }
+}
+
+
+
