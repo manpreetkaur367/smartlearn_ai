@@ -27,21 +27,50 @@ export default function App() {
   return (
     <div className="app-root">
       <header className="topbar">
-        <div className="brand">✨ Smart Video Learning</div>
-        <div className="controls" style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-          <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-            Press <kbd style={{ 
-              padding: '2px 6px', 
-              background: 'var(--border-light)', 
-              borderRadius: '4px',
-              fontSize: '11px',
-              fontFamily: 'monospace'
-            }}>Ctrl+K</kbd> to search
+        <div className="brand" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div className="brand-icon" style={{
+            width: '40px',
+            height: '40px',
+            background: 'linear-gradient(135deg, var(--primary), var(--secondary))',
+            borderRadius: 'var(--radius-lg)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: '20px',
+            boxShadow: '0 4px 12px rgba(99, 102, 241, 0.3)',
+            animation: 'pulse-glow 3s ease-in-out infinite'
+          }}>
+            ✨
+          </div>
+          <div>
+            <div style={{ fontSize: 'var(--font-size-xl)', fontWeight: 800, lineHeight: 1 }}>
+              Smart Video Learning
+            </div>
+            <div style={{ 
+              fontSize: 'var(--font-size-xs)', 
+              color: 'var(--text-muted)',
+              fontWeight: 500,
+              marginTop: '2px'
+            }}>
+              AI-Powered Educational Content
+            </div>
+          </div>
+        </div>
+        <div className="controls" style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+          <div style={{ 
+            fontSize: 'var(--font-size-xs)', 
+            color: 'var(--text-muted)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px'
+          }}>
+            <kbd>Ctrl+K</kbd>
+            <span>to search</span>
           </div>
           <DarkModeToggle />
         </div>
       </header>
-      <main>
+      <main className="fade-in">
         <Dashboard />
       </main>
     </div>

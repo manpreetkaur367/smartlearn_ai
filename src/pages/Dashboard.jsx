@@ -89,7 +89,7 @@ export default function Dashboard() {
 
   return (
     <div className="container">
-      <div className="left-col">
+      <div className="left-col fade-in">
         <div className="card" style={{ padding: 12, marginBottom: 12 }}>
           <label className="label" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <input type="checkbox" checked={simulate} onChange={e => setSimulate(e.target.checked)} />
@@ -99,7 +99,7 @@ export default function Dashboard() {
         <VideoInput onSubmit={handleSubmit} loading={loading} />
         {currentUrl && <VideoPreview url={currentUrl} />}
         {error && (
-          <div className={`toast ${error.type || 'error'}`} style={{ 
+          <div className={`toast ${error.type || 'error'} slide-up`} style={{ 
             marginTop: 12,
             backgroundColor: error.type === 'warning' ? '#fff3cd' : '#f8d7da',
             color: error.type === 'warning' ? '#856404' : '#721c24',
@@ -111,15 +111,15 @@ export default function Dashboard() {
       </div>
       <div className="right-col">
         {(!backendHealth.dbConnected || !backendHealth.openaiKey) && !data && (
-          <div className="card hint" style={{ marginBottom: 12 }}>
+          <div className="card hint fade-in" style={{ marginBottom: 12 }}>
             <strong>Running with simulated data</strong>
             <span style={{ marginLeft: 8 }}>Persistence or AI services are unavailable. Results may not be saved and AI output may be mocked.</span>
           </div>
         )}
-        {!data && !loading && <div className="empty">Submit a YouTube URL to generate learning content.</div>}
+        {!data && !loading && <div className="empty fade-in">Submit a YouTube URL to generate learning content.</div>}
         {loading && <div className="loader">Processing... This may take a moment for long videos.</div>}
         {data && (
-          <>
+          <div className="fade-in">
             <StatsPanel data={data} processingTime={processingTime} />
             
             {data._fallback && (
@@ -148,7 +148,7 @@ export default function Dashboard() {
             {quizProgress.total > 0 && (
               <ProgressTracker current={quizProgress.current} total={quizProgress.total} />
             )}
-          </>
+          </div>
         )}
       </div>
     </div>

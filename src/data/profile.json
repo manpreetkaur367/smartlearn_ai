@@ -1,0 +1,34 @@
+{
+  "name": "Your Name",
+  "title": "Your Professional Title",
+  "bio": "Short bio about you. Replace this with your own description.",
+
+  "education": [
+    {
+      "institution": "University / School Name",
+      "degree": "Degree or Certification",
+      "field": "Field of Study",
+      "startYear": 2018,
+      "endYear": 2022,
+      "details": [
+        "Any honors, notable coursework, or activities.",
+        "Keep each item as a string in this array."
+      ]
+    }
+  ],
+
+  "experience": [
+    {
+      "company": "Company or Organization",
+      "role": "Your role/title",
+      "startDate": "2023-01",
+      "endDate": "Present",
+      "location": "City, Country",
+      "responsibilities": [
+        "Short responsibility or achievement 1",
+        "Short responsibility or achievement 2"
+      ],
+      "thoughts": "Write your personal thoughts, reflections, or summary about this role here. This is a free-text field you can use to jot down ideas or things you want to remember."
+    }
+  ]
+}
